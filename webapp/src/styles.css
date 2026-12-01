@@ -1491,3 +1491,218 @@ input[type='file'].input::file-selector-button {
     font-weight: 800;
   }
 }
+
+/* Apply the Telia admin spacing, radii, and elevation to the signed-in UI. */
+.app-shell {
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --line: rgb(16 18 26 / 12%);
+  --line-soft: rgb(16 18 26 / 7%);
+  --shadow-sm: 0 1px 2px rgb(16 18 26 / 5%), 0 1px 3px rgb(16 18 26 / 4%);
+  --shadow-md: 0 4px 12px rgb(16 18 26 / 8%), 0 1px 3px rgb(16 18 26 / 6%);
+  --shadow-lg: 0 12px 32px rgb(16 18 26 / 12%), 0 2px 8px rgb(16 18 26 / 6%);
+}
+
+:root[data-theme='dark'] .app-shell {
+  --line: rgb(255 255 255 / 12%);
+  --line-soft: rgb(255 255 255 / 7%);
+  --shadow-sm: 0 0 0 1px rgb(255 255 255 / 4%);
+  --shadow-md: 0 0 0 1px rgb(255 255 255 / 5%), 0 4px 12px rgb(0 0 0 / 45%);
+  --shadow-lg: 0 0 0 1px rgb(255 255 255 / 6%), 0 12px 32px rgb(0 0 0 / 55%);
+}
+
+.app-shell :is(.side-link, .side-group-trigger, .side-sub-link, .tree-btn, .btn, .user-chip, .mobile-vault-filter-trigger) {
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.app-shell :is(.side-link, .side-group-trigger, .side-sub-link, .tree-btn).active,
+.app-shell :is(.btn-primary, .list-title, .detail-title, .card h4) {
+  font-weight: 600;
+}
+
+.app-shell :is(.side-link, .side-group-trigger, .side-sub-link).active {
+  border-color: transparent;
+  background: var(--panel-muted);
+  color: var(--text);
+}
+
+.app-shell .btn-primary,
+.app-shell .btn-primary:hover:not(:disabled) {
+  box-shadow: none;
+}
+
+.app-shell .sidebar-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.app-shell .list-head {
+  margin-bottom: var(--space-2);
+  gap: var(--space-2);
+}
+
+.app-shell .list-head :is(.sort-menu, .create-menu) {
+  box-shadow: var(--shadow-md);
+}
+
+.app-shell .list-head .search-input {
+  padding-inline-start: var(--space-3);
+  border-radius: var(--radius-md);
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.app-shell .list-head .search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.app-shell .search-input::placeholder {
+  color: var(--muted);
+}
+
+.app-shell .vault-grid .list-panel {
+  margin-inline-end: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-shell .vault-grid .list-item {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-width: 0 0 1px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Match the virtualized vault list's row stride, including the divider. */
+.vault-grid:has(.list-toolbar-stack) .list-item {
+  min-height: 74px;
+}
+
+.app-shell .vault-grid .list-item:not(.duplicate-group-item) {
+  border-color: var(--line-soft);
+}
+
+.app-shell .vault-grid .list-item.active:not(.duplicate-group-item) {
+  background: color-mix(in srgb, var(--primary) 10%, var(--panel));
+  box-shadow: none;
+}
+
+.app-shell .vault-grid .list-sub {
+  font-size: 13px;
+}
+
+.app-shell .vault-grid .detail-col .card {
+  margin-bottom: var(--space-2);
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-shell .vault-grid .detail-title {
+  font-size: 22px;
+}
+
+.app-shell .vault-grid .card h4 {
+  margin-bottom: var(--space-2);
+  font-size: 16px;
+}
+
+.app-shell .vault-grid .kv-row {
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  border-color: var(--line-soft);
+  font-size: 13px;
+}
+
+.app-shell .vault-grid :is(.kv-main, .kv-line) > strong {
+  font-weight: 600;
+}
+
+.app-shell .vault-grid .row-main:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+@media (width > 1180px) {
+  .app-shell .app-main {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .app-shell .app-side {
+    padding: var(--space-2);
+  }
+
+  .app-shell :is(.side-link, .side-group-trigger, .side-sub-link, .tree-btn) {
+    min-height: 32px;
+    padding-block: var(--space-1);
+  }
+
+  .app-shell .content {
+    padding: var(--space-4);
+  }
+
+  .app-shell .vault-grid {
+    grid-template-columns: 192px minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-3);
+    padding: 0;
+  }
+
+  .app-shell .vault-grid .sidebar {
+    margin-inline-end: 0;
+    padding-inline-end: var(--space-2);
+    border-inline-end: 1px solid var(--line-soft);
+    border-radius: 0;
+  }
+
+  .app-shell .vault-grid .sidebar-block {
+    margin: 0;
+    padding: var(--space-2) 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .app-shell .vault-grid .sidebar-block + .sidebar-block {
+    border-block-start: 1px solid var(--line-soft);
+  }
+
+  .app-shell .vault-grid .detail-col {
+    margin-inline-end: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .app-shell .list-head :is(.search-input, .btn) {
+    height: 32px;
+    line-height: normal;
+  }
+}
+
+@media (1180px < width < 1440px) {
+  .app-shell .list-head .search-input-wrap {
+    flex-basis: 100%;
+  }
+}
+
+@media (width <= 640px) {
+  .app-shell .list-head:has(.search-input-wrap) {
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+
+  .app-shell .list-head .search-input-wrap {
+    grid-column: 1 / -1;
+  }
+}
